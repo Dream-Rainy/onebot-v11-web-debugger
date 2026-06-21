@@ -1,2 +1,11 @@
 .superpowers/
-
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.nonebot-adapter-web/
+.onebot-v11-web-debugger/
+.run/
+dist/

@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "onebot-v11-web-debugger"
+version = "0.1.0"
+description = "A standalone Web debugger for OneBot v11 reverse WebSocket message debugging."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "DreamRain" },
+]
+keywords = ["nonebot", "debug", "web", "onebot", "onebot-v11"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = [
+  "aiohttp>=3.9.0,<4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.23.0",
+  "ruff>=0.8.0",
+]
+
+[project.scripts]
+onebot-v11-web-debugger = "onebot_v11_web_debugger.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nonebot/onebot-v11-web-debugger"
+Repository = "https://github.com/nonebot/onebot-v11-web-debugger"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/onebot_v11_web_debugger"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/examples",
+  "/README.md",
+  "/README_CN.md",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+ignore = ["B008"]
